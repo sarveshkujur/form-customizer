@@ -1,0 +1,28 @@
+{
+  "name": "formsmith",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual form builder \u2014 React + TypeScript + MUI + Vite, Express + MongoDB",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @formsmith/server\" \"npm run dev -w @formsmith/client\"",
+    "build": "npm run build -w @formsmith/client && npm run build -w @formsmith/server",
+    "start": "npm run start -w @formsmith/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "typescript": "^7.0.2",
+    "prettier": "^3.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
